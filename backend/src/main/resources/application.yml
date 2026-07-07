@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/recommend_db?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.recommend.model.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# ============ 推荐系统配置 ============
+recommend:
+  algorithm:
+    # 隐语义模型参数
+    lfm:
+      factors: 50          # 隐因子维度(K值)，越大越精细但越慢
+      lr: 0.01             # 学习率，每次迭代调整的步长
+      lambda: 0.01         # 正则化系数，防止过拟合
+      epochs: 100          # 训练迭代次数
+    # 推荐结果数量
+    top-n: 10
+    # 召回候选数量
+    recall-size: 100
+    # 混合排序权重（加起来=1）
+    weights:
+      usercf: 0.25
+      itemcf: 0.30
+      content: 0.20
+      lfm: 0.25

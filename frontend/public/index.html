@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>智能推荐系统</title>
+  <style>
+    /* 顶部加载条 */
+    #route-loading-bar {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      width: 0%; opacity: 0; z-index: 9999;
+      transition: width 0.3s ease, opacity 0.3s ease;
+      border-radius: 0 2px 2px 0;
+    }
+    /* 居中加载图标 */
+    #route-loading-icon {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      z-index: 9998; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease;
+      background: rgba(0,0,0,0.55); border-radius: 16px;
+      padding: 24px 32px; text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    #route-loading-icon .spinner {
+      width: 36px; height: 36px;
+      border: 3px solid rgba(255,255,255,0.15);
+      border-top-color: #667eea;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin: 0 auto 10px;
+    }
+    #route-loading-icon .text {
+      color: #b0b8cc; font-size: 13px; font-family: 'Microsoft YaHei', sans-serif;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div id="route-loading-bar"></div>
+  <div id="route-loading-icon">
+    <div class="spinner"></div>
+    <div class="text">加载中...</div>
+  </div>
+  <div id="app"></div>
+</body>
+</html>

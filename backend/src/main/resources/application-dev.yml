@@ -1,0 +1,18 @@
+# ============================================
+# 开发环境配置 - 使用MySQL数据库
+# 首次启动前请先运行: mysql-data\init-database.bat
+# 启动方式: mvn spring-boot:run -Dspring.profiles.active=dev
+# ============================================
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/recommend_db?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+  sql:
+    init:
+      mode: never                # MySQL数据持久化，无需每次启动初始化
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 打印SQL日志
