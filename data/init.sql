@@ -29,16 +29,29 @@ CREATE TABLE `user` (
 DROP TABLE IF EXISTS `item`;
 CREATE TABLE `item` (
     `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '物品ID',
+    `goodreads_book_id` BIGINT DEFAULT NULL COMMENT 'Goodreads图书ID',
     `title` VARCHAR(200) NOT NULL COMMENT '物品名称',
-    `category` VARCHAR(50) NOT NULL COMMENT '类别(计算机/文学/历史/科幻/经济/心理学等)',
-    `tags` VARCHAR(500) DEFAULT NULL COMMENT '标签，逗号分隔',
+    `category` VARCHAR(50) NOT NULL COMMENT '类别',
+    `tags` VARCHAR(500) DEFAULT NULL COMMENT '标签',
     `price` DECIMAL(10,2) DEFAULT 0.00 COMMENT '价格',
-    `cover_url` VARCHAR(255) DEFAULT NULL COMMENT '封面图URL',
+    `cover_url` VARCHAR(500) DEFAULT NULL COMMENT '封面图URL',
+    `small_image_url` VARCHAR(500) DEFAULT NULL COMMENT '小封面图URL',
     `description` TEXT COMMENT '物品描述',
-    `author` VARCHAR(100) DEFAULT NULL COMMENT '作者/品牌',
-    `publish_date` DATE DEFAULT NULL COMMENT '发布日期',
+    `author` VARCHAR(100) DEFAULT NULL COMMENT '作者',
+    `publish_date` DATE DEFAULT NULL COMMENT '出版日期',
     `avg_score` DOUBLE DEFAULT 0.0 COMMENT '平均评分',
     `rating_count` INT DEFAULT 0 COMMENT '评分人数',
+    `work_ratings_count` INT DEFAULT 0 COMMENT 'Goodreads总评分数',
+    `work_text_reviews_count` INT DEFAULT 0 COMMENT 'Goodreads文字评论数',
+    `ratings_1` INT DEFAULT 0 COMMENT '1星评分人数',
+    `ratings_2` INT DEFAULT 0 COMMENT '2星评分人数',
+    `ratings_3` INT DEFAULT 0 COMMENT '3星评分人数',
+    `ratings_4` INT DEFAULT 0 COMMENT '4星评分人数',
+    `ratings_5` INT DEFAULT 0 COMMENT '5星评分人数',
+    `books_count` INT DEFAULT 0 COMMENT '版本数量',
+    `isbn` VARCHAR(20) DEFAULT NULL COMMENT 'ISBN',
+    `isbn13` VARCHAR(20) DEFAULT NULL COMMENT 'ISBN-13',
+    `language_code` VARCHAR(10) DEFAULT NULL COMMENT '语言代码',
     `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     `update_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     PRIMARY KEY (`id`),
@@ -107,6 +120,62 @@ CREATE TABLE `recommend_result` (
     UNIQUE KEY `uk_user_algo` (`user_id`, `algorithm_type`),
     INDEX `idx_user_id` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='推荐结果缓存表';
+
+-- ============================================
+-- 7. 标签表
+-- ============================================
+DROP TABLE IF EXISTS `tag`;
+CREATE TABLE `tag` (
+    `tag_id` INT NOT NULL COMMENT '标签ID',
+    `tag_name` VARCHAR(200) NOT NULL COMMENT '标签名称',
+    PRIMARY KEY (`tag_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='标签表';
+
+-- ============================================
+-- 8. 图书标签关联表
+-- ============================================
+DROP TABLE IF EXISTS `book_tag`;
+CREATE TABLE `book_tag` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '关联ID',
+    `goodreads_book_id` BIGINT NOT NULL COMMENT 'Goodreads图书ID',
+    `tag_id` INT NOT NULL COMMENT '标签ID',
+    `count` INT DEFAULT 0 COMMENT '标签计数',
+    PRIMARY KEY (`id`),
+    INDEX `idx_goodreads_book_id` (`goodreads_book_id`),
+    INDEX `idx_tag_id` (`tag_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='图书标签关联表';
+
+-- ============================================
+-- 9. 图书评论表
+-- ============================================
+DROP TABLE IF EXISTS `book_review`;
+CREATE TABLE `book_review` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '评论ID',
+    `user_id` BIGINT DEFAULT NULL COMMENT '用户ID(NULL=匿名)',
+    `item_id` BIGINT NOT NULL COMMENT '物品ID',
+    `content` TEXT NOT NULL COMMENT '评论内容',
+    `rating` TINYINT DEFAULT NULL COMMENT '附带评分1-5',
+    `is_anonymous` TINYINT(1) DEFAULT 0 COMMENT '是否匿名',
+    `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '评论时间',
+    PRIMARY KEY (`id`),
+    INDEX `idx_item_id` (`item_id`),
+    INDEX `idx_user_id` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='图书评论表';
+
+-- ============================================
+-- 10. 用户书架表（想读/在读）
+-- ============================================
+DROP TABLE IF EXISTS `user_book_shelf`;
+CREATE TABLE `user_book_shelf` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '记录ID',
+    `user_id` BIGINT NOT NULL COMMENT '用户ID',
+    `item_id` BIGINT NOT NULL COMMENT '物品ID',
+    `status` VARCHAR(20) NOT NULL COMMENT '状态: want_read/reading',
+    `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uk_user_item` (`user_id`, `item_id`),
+    INDEX `idx_user_status` (`user_id`, `status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户书架表';
 
 -- ============================================
 -- 插入模拟数据

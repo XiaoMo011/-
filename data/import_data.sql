@@ -12,7 +12,7 @@ SET GLOBAL local_infile = ON;
 DROP TABLE IF EXISTS _tags_tmp;
 CREATE TABLE _tags_tmp (tag_id INT, tag_name VARCHAR(200));
 
-LOAD DATA LOCAL INFILE 'C:/Users/31660/tags.csv'
+LOAD DATA LOCAL INFILE 'data/tags.csv'
 INTO TABLE _tags_tmp
 FIELDS TERMINATED BY ',' ENCLOSED BY '"'
 LINES TERMINATED BY '\n'
@@ -53,7 +53,7 @@ CREATE TABLE _books_tmp (
     small_image_url VARCHAR(500)
 );
 
-LOAD DATA LOCAL INFILE 'C:/Users/31660/books.csv'
+LOAD DATA LOCAL INFILE 'data/books.csv'
 INTO TABLE _books_tmp
 FIELDS TERMINATED BY ',' ENCLOSED BY '"'
 LINES TERMINATED BY '\n'
@@ -106,7 +106,7 @@ CREATE TABLE _book_tags_tmp (
     count INT
 );
 
-LOAD DATA LOCAL INFILE 'C:/Users/31660/book_tags.csv'
+LOAD DATA LOCAL INFILE 'data/book_tags.csv'
 INTO TABLE _book_tags_tmp
 FIELDS TERMINATED BY ',' ENCLOSED BY '"'
 LINES TERMINATED BY '\n'
@@ -127,7 +127,7 @@ CREATE TABLE _to_read_tmp (
     book_id BIGINT
 );
 
-LOAD DATA LOCAL INFILE 'C:/Users/31660/to_read.csv'
+LOAD DATA LOCAL INFILE 'data/to_read.csv'
 INTO TABLE _to_read_tmp
 FIELDS TERMINATED BY ',' ENCLOSED BY '"'
 LINES TERMINATED BY '\n'
@@ -149,7 +149,7 @@ CREATE TABLE _ratings_tmp (
     rating TINYINT
 );
 
-LOAD DATA LOCAL INFILE 'C:/Users/31660/ratings.csv'
+LOAD DATA LOCAL INFILE 'data/ratings.csv'
 INTO TABLE _ratings_tmp
 FIELDS TERMINATED BY ',' ENCLOSED BY '"'
 LINES TERMINATED BY '\n'
